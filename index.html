@@ -1,1 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Claude App</title>
+    <script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+    <h1>Claude 3.5 is thinking...</h1>
+    <div id="response" style="white-space: pre-wrap; font-family: sans-serif;"></div>
 
+    <script>
+        // This function talks to Claude
+        async function askClaude() {
+            try {
+                const result = await puter.ai.chat(
+                    "Hello! I am a new developer. Can you explain why GitHub is cool?", 
+                    { model: 'claude-3-5-sonnet' }
+                );
+                
+                // This puts Claude's answer on your screen
+                document.getElementById('output').innerText = result.message.content[0].text;
+            } catch (error) {
+                console.error("Oops!", error);
+            }
+        }
+
+        // Run the function as soon as the page loads
+        askClaude();
+    </script>
+</body>
+</html>
